@@ -1,0 +1,59 @@
+---
+/**
+ * Wortmarke fuer den Header. Die Altseite fuehrt ein Wappen; das echte Logo
+ * liegt uns nicht vor, deshalb steht hier bewusst nur der Firmenname als
+ * saubere Wortmarke mit einer feinen Kupfer-Ligatur. Ersetzt sich sofort,
+ * wenn das SVG-Wappen unter public/logo.svg abgelegt wird.
+ */
+interface Props {
+  variant?: 'light' | 'dark';
+  showTagline?: boolean;
+}
+const { variant = 'light', showTagline = true } = Astro.props;
+
+const inkClass = variant === 'light' ? 'text-ink' : 'text-paper';
+const softClass = variant === 'light' ? 'text-ink-soft' : 'text-paper/70';
+---
+
+<a href="/" class:list={['wortmarke', inkClass]} aria-label="Dätwyler Ofenbau AG, Startseite">
+  <div class="wortmarke__mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40" fill="none">
+      <rect x="1" y="1" width="38" height="38" rx="3" stroke="currentColor" stroke-width="1.4" />
+      <path d="M11 27 L 20 11 L 29 27 Z" fill="currentColor" opacity="0.15" />
+      <path d="M11 27 L 20 11 L 29 27 Z" stroke="currentColor" stroke-width="1.4" fill="none" />
+      <circle cx="20" cy="22" r="3" fill="#C96B2C" />
+    </svg>
+  </div>
+  <div class="wortmarke__label">
+    <span class="wortmarke__name">Dätwyler Ofenbau AG</span>
+    {showTagline && <span class:list={['wortmarke__tag', softClass]}>Ofenbau · Cheminéebau · Plattenbeläge</span>}
+  </div>
+</a>
+
+<style>
+  .wortmarke {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .wortmarke__mark {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+  .wortmarke__label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .wortmarke__name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .wortmarke__tag {
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+  }
+</style>

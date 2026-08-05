@@ -1,0 +1,232 @@
+---
+/**
+ * Leistungen als Bento.
+ *
+ * Sechs Zellen, ungleiche Groessen, kein Zickzack. Die grosse Zelle traegt
+ * das staerkste Motiv (Ofenbau) und den ausfuehrlichsten Text. Die zweite
+ * grosse Zelle (Cheminéebau) ist hochformatig und bricht die Symmetrie.
+ */
+import { services } from '~/content/site';
+import Reveal from '~/components/Reveal.astro';
+import Art from '~/components/art/Art.astro';
+---
+
+<section class="services section" aria-labelledby="services-title">
+  <div class="shell">
+    <div class="services__head">
+      <span class="eyebrow">Unsere Leistungen</span>
+      <div class="services__head-row">
+        <h2 id="services-title" class="services__title">
+          Zwei Gewerke, ein Betrieb, dieselbe Handschrift.
+        </h2>
+        <p class="services__intro">
+          Feuer und Belag gehören bei uns zusammen. Ofensockel aus Naturstein, Feuerraum
+          mit anschliessendem Bodenbelag, die Sanierung, in der beides in einem Zug ersetzt wird:
+          Wir denken das Projekt in einem Stück.
+        </p>
+      </div>
+    </div>
+
+    <div class="services__grid">
+      {
+        services.map((service, i) => (
+          <Reveal
+            as="article"
+            delay={(i % 3) * 80}
+            class={`services__card services__card--${service.span} services__card--${service.path}`}
+          >
+            <a href={service.href} class="services__link">
+              <div class="services__media" aria-hidden="true">
+                <Art kind={service.art as any} />
+              </div>
+              <div class="services__body">
+                <span class="services__path" data-path={service.path}>
+                  {service.path === 'feuer' ? 'Feuer' : 'Plattenbeläge'}
+                </span>
+                <h3 class="services__name">{service.title}</h3>
+                <p class="services__desc">{service.summary}</p>
+                <span class="services__more">
+                  Mehr erfahren
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                    <path
+                      d="M1 5H13M13 5L9 1M13 5L9 9"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </Reveal>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__head {
+    display: grid;
+    gap: 2rem;
+    margin-block-end: 3.5rem;
+  }
+  .services__head-row {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+    align-items: end;
+  }
+  @media (width >= 60rem) {
+    .services__head-row {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 4rem;
+    }
+  }
+  .services__title {
+    font-size: clamp(1.875rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0;
+    max-inline-size: 20ch;
+  }
+  .services__intro {
+    color: var(--color-ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-inline-size: 34ch;
+    margin: 0;
+  }
+
+  .services__grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (width >= 48rem) {
+    .services__grid {
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: minmax(220px, auto);
+      gap: 1.125rem;
+    }
+    /*
+      Bento-Belegung.
+      Weil die einzelnen Karten <Reveal as="article"> nutzen und dadurch
+      ausserhalb des Astro-Scopes dieser Datei liegen, muessen die grid-item
+      Regeln global sein.
+    */
+    :global(.services__card--wide)   { grid-column: span 4; grid-row: span 2; }
+    :global(.services__card--tall)   { grid-column: span 2; grid-row: span 2; }
+    :global(.services__card--normal) { grid-column: span 2; grid-row: span 1; }
+    :global(.services__card--full)   { grid-column: span 6; grid-row: span 1; }
+  }
+
+  .services__card {
+    background: var(--color-paper-lift);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+    transition:
+      border-color 0.3s var(--ease-out-soft, ease-out),
+      transform 0.3s var(--ease-out-soft, ease-out),
+      box-shadow 0.3s var(--ease-out-soft, ease-out);
+  }
+  .services__card:hover {
+    border-color: color-mix(in srgb, var(--color-copper) 50%, var(--hairline));
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px -30px color-mix(in srgb, var(--color-ink) 40%, transparent);
+  }
+
+  .services__link {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .services__media {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: color-mix(in srgb, var(--color-paper) 90%, var(--color-ink) 10%);
+    overflow: hidden;
+  }
+  .services__media > :global(*) {
+    position: absolute;
+    inset: 0;
+  }
+
+  :global(.services__card--wide) .services__media { aspect-ratio: 16/9; }
+  :global(.services__card--tall) .services__media { aspect-ratio: 3/4; }
+  @media (width >= 48rem) {
+    :global(.services__card--full) {
+      display: grid !important;
+      grid-template-columns: 1.2fr 1fr;
+    }
+    :global(.services__card--full) .services__media { aspect-ratio: auto; block-size: 100%; }
+    :global(.services__card--full) .services__body { justify-content: center; padding: 2rem; }
+  }
+
+  .services__body {
+    padding: 1.25rem 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+  @media (width >= 48rem) {
+    :global(.services__card--wide) .services__body { padding: 1.75rem; }
+  }
+
+  .services__path {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .services__path::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-copper);
+  }
+  .services__path[data-path='platten']::before {
+    background: color-mix(in srgb, var(--color-copper) 40%, var(--color-ink-soft));
+  }
+
+  .services__name {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  :global(.services__card--wide) .services__name {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+  .services__desc {
+    color: var(--color-ink-soft);
+    line-height: 1.6;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .services__more {
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-copper-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: gap 0.2s ease;
+  }
+  .services__link:hover .services__more { gap: 0.75rem; }
+</style>

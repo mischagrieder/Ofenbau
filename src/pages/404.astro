@@ -1,0 +1,48 @@
+---
+import Base from '~/layouts/Base.astro';
+import Button from '~/components/Button.astro';
+---
+
+<Base title="Seite nicht gefunden" description="Diese Seite existiert nicht mehr." noindex>
+  <section class="nf">
+    <div class="shell nf__inner">
+      <p class="nf__code">404</p>
+      <h1 class="nf__title">Diese Seite gibt es nicht mehr.</h1>
+      <p class="prose-body nf__body">
+        Möglicherweise wurde ein Link verändert oder die Adresse falsch eingegeben.
+        Zurück zur Startseite oder direkt in die Ausstellung.
+      </p>
+      <div class="nf__cta">
+        <Button href="/">Zur Startseite</Button>
+        <Button href="/kontakt" variant="secondary">Kontakt aufnehmen</Button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    min-block-size: 70vh;
+    display: grid;
+    place-items: center;
+    padding-block: 4rem;
+  }
+  .nf__inner { display: grid; place-items: center; text-align: center; gap: 1rem; }
+  .nf__code {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--color-copper);
+    margin: 0;
+  }
+  .nf__title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0;
+    max-inline-size: 20ch;
+  }
+  .nf__body { max-inline-size: 46ch; text-align: center; }
+  .nf__cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-block-start: 1rem; }
+</style>

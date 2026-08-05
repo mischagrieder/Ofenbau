@@ -1,0 +1,245 @@
+---
+/**
+ * Hero.
+ *
+ * Layout-Familie: asymmetrischer Split. Links Headline und die zwei
+ * Einstiegspfade als gleichwertige CTAs, rechts eine grosse Bildflaeche
+ * mit Glutmotiv. Bewusst keine Vertrauensleiste, kein Dekorstreifen und
+ * kein Scroll-Hinweis. Die Zertifikate erscheinen im naechsten Abschnitt.
+ */
+import { hero, paths, company } from '~/content/site';
+import Figure from '~/components/Figure.astro';
+import Button from '~/components/Button.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell hero__grid">
+    <div class="hero__intro">
+      <p class="hero__location">
+        <span aria-hidden="true">◐</span>
+        <span>Ofenbauer und Plattenleger im Aargau, seit über 30 Jahren</span>
+      </p>
+
+      <h1 id="hero-title" class="hero__title">
+        {hero.headline}
+      </h1>
+
+      <p class="hero__lead">{hero.subline}</p>
+
+      <div class="hero__paths" role="group" aria-label="Womit möchten Sie beginnen">
+        {
+          paths.map((p, i) => (
+            <a href={p.href} class="hero__path" data-path={p.id}>
+              <span class="hero__path-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="hero__path-body">
+                <span class="hero__path-label">{p.label}</span>
+                <span class="hero__path-title">{p.title}</span>
+              </span>
+              <svg width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true" class="hero__path-arrow">
+                <path
+                  d="M1 7H21M21 7L15 1M21 7L15 13"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <Figure alt="Blick in einen Feuerraum mit ruhiger Glut" art="ember" ratio="4/5" priority />
+      {/* Feiner Ueberzug fuer den Kontrast, falls spaeter ein echtes Foto folgt. */}
+      <div class="hero__media-overlay" aria-hidden="true"></div>
+      <div class="hero__media-caption" aria-hidden="true">
+        <span>Werkstatt und Ausstellung</span>
+        <span>{company.address.city}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: 3.5rem 4rem;
+    min-block-size: 100dvh;
+    display: grid;
+    place-items: center;
+  }
+
+  @media (width >= 60rem) {
+    .hero {
+      padding-block: 5rem;
+    }
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 40% at 90% 0%, color-mix(in srgb, var(--color-copper) 8%, transparent), transparent 60%),
+      radial-gradient(80% 60% at 0% 100%, color-mix(in srgb, var(--color-ink) 6%, transparent), transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+
+  @media (width >= 60rem) {
+    .hero__grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+    }
+  }
+
+  .hero__intro {
+    display: grid;
+    gap: 1.5rem;
+    max-inline-size: 44rem;
+  }
+
+  .hero__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    margin: 0;
+  }
+  .hero__location > :first-child {
+    color: var(--color-copper);
+  }
+
+  .hero__title {
+    /* Zwei-Zeilen-Regel geht vor Grossformat. 40 Zeichen brauchen bei
+       maximal 700px Breite eine Groesse, die im Umbruch noch zwei Zeilen ergibt. */
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .hero__lead {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+    max-inline-size: 32rem;
+    margin: 0;
+  }
+
+  .hero__paths {
+    display: grid;
+    gap: 0.75rem;
+    margin-block-start: 0.75rem;
+  }
+
+  @media (width >= 30rem) {
+    .hero__paths {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.875rem;
+    }
+  }
+
+  .hero__path {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.125rem 1.25rem;
+    background: var(--color-paper-lift);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-surface);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition:
+      border-color 0.25s var(--ease-out-soft, ease-out),
+      transform 0.25s var(--ease-out-soft, ease-out),
+      box-shadow 0.25s var(--ease-out-soft, ease-out);
+  }
+  .hero__path:hover {
+    border-color: var(--color-copper);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px -20px color-mix(in srgb, var(--color-ink) 30%, transparent);
+  }
+
+  .hero__path-index {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    /* copper-ink erreicht 4.91:1 auf warmweiss, copper nur 3.46. Kleine
+       Ziffer, also die dunklere Variante. */
+    color: var(--color-copper-ink);
+  }
+  .hero__path-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+  .hero__path-label {
+    font-size: 0.75rem;
+    color: var(--color-ink-soft);
+  }
+  .hero__path-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .hero__path-arrow {
+    color: var(--color-ink-soft);
+    transition: transform 0.25s var(--ease-out-soft, ease-out), color 0.25s ease;
+  }
+  .hero__path:hover .hero__path-arrow {
+    transform: translateX(4px);
+    color: var(--color-copper-ink);
+  }
+
+  .hero__media {
+    position: relative;
+  }
+  .hero__media :global(.figure__frame) {
+    aspect-ratio: 4/5;
+  }
+  @media (width >= 60rem) {
+    .hero__media :global(.figure__frame) {
+      aspect-ratio: 4/5;
+    }
+  }
+  .hero__media-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-surface);
+    background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--color-ink) 35%, transparent));
+    pointer-events: none;
+  }
+  .hero__media-caption {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+</style>

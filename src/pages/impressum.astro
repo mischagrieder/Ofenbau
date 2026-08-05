@@ -1,0 +1,68 @@
+---
+import Base from '~/layouts/Base.astro';
+import { company } from '~/content/site';
+---
+
+<Base title="Impressum" description="Impressum der Dätwyler Ofenbau AG, Schmiedrued." noindex>
+  <header class="lg-hero">
+    <div class="shell">
+      <span class="eyebrow">Rechtliches</span>
+      <h1 class="lg-hero__title">Impressum</h1>
+    </div>
+  </header>
+
+  <section class="lg-body section">
+    <div class="shell lg-body__grid">
+      <div>
+        <h2>Angaben gemäss Handelsregister</h2>
+        <p>
+          {company.name}<br>
+          {company.address.street}<br>
+          {company.address.postalCode} {company.address.city}<br>
+          {company.address.country}
+        </p>
+        <p>
+          Telefon: <a href={company.phoneHref}>{company.phone}</a><br>
+          E-Mail: <a href={company.emailHref}>{company.email}</a>
+        </p>
+        <p>UID: {company.uid}</p>
+      </div>
+
+      <div>
+        <h2>Inhalt und Redaktion</h2>
+        <p>
+          Die Inhalte dieser Seite werden mit grösster Sorgfalt gepflegt.
+          Für die Richtigkeit, Vollständigkeit und Aktualität übernehmen wir
+          jedoch keine Gewähr.
+        </p>
+
+        <h2>Urheberrecht</h2>
+        <p>
+          Alle Texte, Bilder und Grafiken auf dieser Website sind urheberrechtlich
+          geschützt. Eine Nutzung ausserhalb der engen Grenzen des Urheberrechts
+          bedarf unserer schriftlichen Zustimmung.
+        </p>
+
+        <h2>Haftung für Links</h2>
+        <p>
+          Für Inhalte externer Websites, auf die wir verweisen, übernehmen wir
+          keine Haftung. Für den Inhalt der verlinkten Seiten sind ausschliesslich
+          deren Betreiber verantwortlich.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lg-hero { padding-block: 3.5rem 2rem; border-block-end: 1px solid var(--hairline); }
+  @media (width >= 60rem) { .lg-hero { padding-block: 5rem 2rem; } }
+  .lg-hero__title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; letter-spacing: -0.02em; margin: 1rem 0 0; }
+
+  .lg-body__grid { display: grid; gap: 3rem; grid-template-columns: 1fr; }
+  @media (width >= 60rem) { .lg-body__grid { grid-template-columns: 1fr 1.4fr; gap: 5rem; } }
+  .lg-body__grid h2 { font-size: 1.125rem; margin: 2rem 0 0.5rem; letter-spacing: -0.005em; }
+  .lg-body__grid h2:first-child { margin-block-start: 0; }
+  .lg-body__grid p { color: var(--color-ink-soft); line-height: 1.7; max-inline-size: 55ch; }
+  .lg-body__grid a { color: var(--color-copper-ink); text-decoration: underline; text-underline-offset: 4px; }
+</style>

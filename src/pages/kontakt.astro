@@ -1,0 +1,381 @@
+---
+import Base from '~/layouts/Base.astro';
+import Reveal from '~/components/Reveal.astro';
+import { company, services, FORM_ENDPOINT } from '~/content/site';
+---
+
+<Base
+  title="Kontakt"
+  description="Rufen Sie uns an oder schreiben Sie uns. Wir kommen für das erste Gespräch zu Ihnen. Dätwyler Ofenbau AG, Dorfstrasse 31, 5046 Schmiedrued."
+  active="kontakt"
+>
+  <header class="kt-hero">
+    <div class="shell">
+      <span class="eyebrow">Kontakt</span>
+      <h1 class="kt-hero__title">Ein Anruf, ein Besuch, ein Plan.</h1>
+      <p class="prose-body kt-hero__lead">
+        Sie erreichen uns telefonisch unter <a href={company.phoneHref}>{company.phone}</a>
+        oder per Formular. Für Ihre erste Besprechung kommen wir zu Ihnen, damit wir
+        Raum und Platzverhältnisse selbst sehen.
+      </p>
+    </div>
+  </header>
+
+  <section class="kt-body section">
+    <div class="shell kt-body__grid">
+      <div class="kt-body__form">
+        <form
+          class="kt-form"
+          action={FORM_ENDPOINT ?? undefined}
+          method="post"
+          data-form-endpoint={FORM_ENDPOINT ?? ''}
+          novalidate
+        >
+          <div class="kt-form__row">
+            <div class="kt-form__field">
+              <label for="k-name">Name</label>
+              <input id="k-name" name="name" type="text" required autocomplete="name" />
+              <p class="kt-form__error" data-error-for="name" hidden>Bitte Ihren Namen angeben.</p>
+            </div>
+            <div class="kt-form__field">
+              <label for="k-email">E-Mail</label>
+              <input id="k-email" name="email" type="email" required autocomplete="email" />
+              <p class="kt-form__error" data-error-for="email" hidden>Bitte eine gültige E-Mail-Adresse eintragen.</p>
+            </div>
+          </div>
+
+          <div class="kt-form__row">
+            <div class="kt-form__field">
+              <label for="k-phone">Telefon <span>(optional)</span></label>
+              <input id="k-phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="kt-form__field">
+              <label for="k-topic">Ihr Anliegen</label>
+              <select id="k-topic" name="topic" required>
+                <option value="">Bitte wählen</option>
+                {services.map((s) => (
+                  <option value={s.title}>{s.title}</option>
+                ))}
+                <option value="Beratung allgemein">Beratung allgemein</option>
+                <option value="Ausstellung">Termin in der Ausstellung</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kt-form__field">
+            <label for="k-message">Nachricht</label>
+            <textarea id="k-message" name="message" rows="6" required></textarea>
+            <p class="kt-form__error" data-error-for="message" hidden>Bitte Ihre Nachricht formulieren.</p>
+          </div>
+
+          <!-- Honeypot fuer Spam. Ist er befuellt, wird nicht gesendet. -->
+          <div class="kt-form__hp" aria-hidden="true">
+            <label>Bitte leer lassen<input type="text" name="hp" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <p class="kt-form__note" data-form-note>
+            {
+              FORM_ENDPOINT
+                ? 'Sie erhalten eine Kopie Ihrer Anfrage per E-Mail.'
+                : 'Bitte beachten: Dieses Formular ist noch nicht scharfgeschaltet. Rufen Sie uns direkt an oder schreiben Sie an ' + company.email + '.'
+            }
+          </p>
+
+          <div class="kt-form__actions">
+            <button type="submit" class="kt-form__submit" data-form-submit>
+              <span data-form-label>Nachricht senden</span>
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="kt-form__status" data-form-status role="status" aria-live="polite" hidden>
+            <p data-form-status-title></p>
+            <p data-form-status-body class="kt-form__status-body"></p>
+          </div>
+        </form>
+      </div>
+
+      <Reveal class="kt-body__aside">
+        <aside class="kt-aside">
+          <div class="kt-aside__block">
+            <p class="kt-aside__label">Adresse</p>
+            <p>{company.address.street}</p>
+            <p>{company.address.postalCode} {company.address.city}</p>
+            <p><a href={company.mapsUrl} target="_blank" rel="noopener noreferrer">Auf Karte anzeigen</a></p>
+          </div>
+          <div class="kt-aside__block">
+            <p class="kt-aside__label">Direkt</p>
+            <p><a href={company.phoneHref}>{company.phone}</a></p>
+            <p><a href={company.emailHref}>{company.email}</a></p>
+          </div>
+          <div class="kt-aside__block">
+            <p class="kt-aside__label">Ausstellung</p>
+            <p>{company.openingNote}</p>
+            <p>{company.showroomArea} Ausstellungsfläche</p>
+          </div>
+        </aside>
+      </Reveal>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kt-hero { padding-block: 3.5rem 3rem; border-block-end: 1px solid var(--hairline); }
+  @media (width >= 60rem) { .kt-hero { padding-block: 5rem 3rem; } }
+  .kt-hero__title {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    margin: 1rem 0 1.5rem;
+  }
+  .kt-hero__lead { max-inline-size: 55ch; }
+
+  .kt-body__grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+  }
+  @media (width >= 60rem) {
+    .kt-body__grid { grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: start; }
+  }
+
+  .kt-form {
+    display: grid;
+    gap: 1.25rem;
+    background: var(--color-paper-lift);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-surface);
+    padding: 1.75rem 1.5rem;
+  }
+  @media (width >= 48rem) {
+    .kt-form { padding: 2.25rem; }
+  }
+
+  .kt-form__row {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+  }
+  @media (width >= 30rem) {
+    .kt-form__row { grid-template-columns: 1fr 1fr; }
+  }
+
+  .kt-form__field { display: grid; gap: 0.375rem; }
+  .kt-form__field label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  .kt-form__field label span {
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 0.6875rem;
+    color: color-mix(in srgb, var(--color-ink-soft) 60%, transparent);
+  }
+  .kt-form__field input,
+  .kt-form__field select,
+  .kt-form__field textarea {
+    inline-size: 100%;
+    padding: 0.75rem 0.875rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-control);
+    font: inherit;
+    font-size: 0.9375rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .kt-form__field textarea { resize: vertical; min-block-size: 8rem; }
+  .kt-form__field input:focus,
+  .kt-form__field select:focus,
+  .kt-form__field textarea:focus {
+    border-color: var(--color-copper);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-copper) 20%, transparent);
+  }
+  .kt-form__field input[aria-invalid='true'],
+  .kt-form__field textarea[aria-invalid='true'],
+  .kt-form__field select[aria-invalid='true'] {
+    border-color: #b8362b;
+  }
+  .kt-form__error {
+    color: #b8362b;
+    font-size: 0.8125rem;
+    margin: 0;
+  }
+
+  .kt-form__hp {
+    position: absolute;
+    left: -9999px;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+
+  .kt-form__note {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .kt-form__actions { margin-block-start: 0.5rem; }
+  .kt-form__submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9375rem 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border: none;
+    border-radius: var(--radius-control);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .kt-form__submit:hover { background: #101010; }
+  .kt-form__submit:active { transform: translateY(1px); }
+  .kt-form__submit[aria-busy='true'] { opacity: 0.6; cursor: progress; }
+
+  .kt-form__status {
+    padding: 1rem 1.125rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline);
+    background: var(--color-paper);
+    display: grid;
+    gap: 0.25rem;
+  }
+  .kt-form__status p { margin: 0; font-size: 0.9375rem; }
+  .kt-form__status p:first-child { font-weight: 600; color: var(--color-ink); }
+  .kt-form__status-body { color: var(--color-ink-soft); }
+  .kt-form__status[data-form-status-kind='success'] { border-color: color-mix(in srgb, var(--color-copper) 40%, var(--hairline)); }
+  .kt-form__status[data-form-status-kind='error'] { border-color: color-mix(in srgb, #b8362b 40%, var(--hairline)); }
+
+  .kt-aside {
+    display: grid;
+    gap: 2rem;
+    padding: 1.75rem 1.5rem;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-surface);
+    background: var(--color-paper);
+  }
+  @media (width >= 48rem) {
+    .kt-aside { padding: 2rem; }
+  }
+  .kt-aside__block p { margin: 0.25rem 0; color: var(--color-ink); }
+  .kt-aside__label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem !important;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft) !important;
+    margin-block-end: 0.5rem !important;
+  }
+  .kt-aside__block a { color: var(--color-copper-ink); text-decoration: underline; text-underline-offset: 4px; }
+  .kt-aside__block a:hover { color: var(--color-ink); }
+</style>
+
+<script is:inline>
+  /*
+   * Formular. Vier Zustaende:
+   *   leer, in Uebermittlung, Erfolg, Fehler.
+   *
+   * Ohne konfigurierten Endpunkt (site.ts FORM_ENDPOINT) wird nicht gesendet.
+   * Die Nutzerin sieht dann einen ehrlichen Hinweis und findet Telefon und
+   * E-Mail bereits im Aside.
+   */
+  (function () {
+    if (typeof document === 'undefined') return;
+    const form = document.querySelector('.kt-form');
+    if (!form) return;
+
+    const submit = form.querySelector('[data-form-submit]');
+    const label = form.querySelector('[data-form-label]');
+    const status = form.querySelector('[data-form-status]');
+    const statusTitle = form.querySelector('[data-form-status-title]');
+    const statusBody = form.querySelector('[data-form-status-body]');
+    const endpoint = form.getAttribute('data-form-endpoint');
+
+    function showError(name, on) {
+      const field = form.querySelector('[name="' + name + '"]');
+      const err = form.querySelector('[data-error-for="' + name + '"]');
+      if (!field || !err) return;
+      if (on) {
+        field.setAttribute('aria-invalid', 'true');
+        err.hidden = false;
+      } else {
+        field.removeAttribute('aria-invalid');
+        err.hidden = true;
+      }
+    }
+
+    function validate(data) {
+      let ok = true;
+      if (!data.get('name')) { showError('name', true); ok = false; } else { showError('name', false); }
+      const email = String(data.get('email') || '');
+      if (!/^\S+@\S+\.\S+$/.test(email)) { showError('email', true); ok = false; } else { showError('email', false); }
+      if (!String(data.get('message') || '').trim()) { showError('message', true); ok = false; } else { showError('message', false); }
+      return ok;
+    }
+
+    function setStatus(kind, title, body) {
+      if (!status || !statusTitle || !statusBody) return;
+      status.hidden = false;
+      status.setAttribute('data-form-status-kind', kind);
+      statusTitle.textContent = title;
+      statusBody.textContent = body;
+    }
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      const data = new FormData(form);
+      if (data.get('hp')) return; // Honeypot ausgeloest
+      if (!validate(data)) return;
+
+      if (!endpoint) {
+        setStatus(
+          'error',
+          'Das Formular ist noch nicht scharfgeschaltet.',
+          'Rufen Sie uns bitte direkt an. Ihre Angaben werden aktuell nicht übermittelt.'
+        );
+        return;
+      }
+
+      submit.setAttribute('aria-busy', 'true');
+      submit.disabled = true;
+      if (label) label.textContent = 'Wird gesendet …';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error('Netzwerkantwort war nicht ok');
+        setStatus(
+          'success',
+          'Vielen Dank, Ihre Nachricht ist unterwegs.',
+          'Wir melden uns innerhalb von zwei Werktagen bei Ihnen.'
+        );
+        form.reset();
+      } catch (err) {
+        setStatus(
+          'error',
+          'Das hat leider nicht funktioniert.',
+          'Bitte versuchen Sie es erneut oder erreichen Sie uns direkt telefonisch.'
+        );
+      } finally {
+        submit.removeAttribute('aria-busy');
+        submit.disabled = false;
+        if (label) label.textContent = 'Nachricht senden';
+      }
+    });
+  })();
+</script>

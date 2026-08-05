@@ -1,0 +1,124 @@
+---
+/**
+ * Team-Roster. Drei Personen mit Portraetplatz. Kein Kartenrahmen,
+ * gruppiert durch feine Linien und gemeinsame Grundlinie.
+ */
+import { team } from '~/content/site';
+import Figure from '~/components/Figure.astro';
+import Reveal from '~/components/Reveal.astro';
+---
+
+<section class="team section" aria-labelledby="team-title">
+  <div class="shell team__grid">
+    <Reveal class="team__col-head">
+      <h2 id="team-title" class="team__title">
+        Menschen, mit denen Sie einen Ofen bauen.
+      </h2>
+      <p class="prose-body team__intro">
+        Ein Ofen ist ein Objekt für dreissig Jahre. Es hilft zu wissen, mit wem man
+        ihn plant. Diese drei Personen begleiten Sie vom ersten Besuch bis zur Übergabe.
+      </p>
+      <a href="/team" class="team__more">
+        Alle Mitarbeitenden ansehen
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+          <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </Reveal>
+
+    <ul class="team__roster">
+      {
+        team.map((m, i) => (
+          <Reveal as="li" delay={i * 80} class="team__member">
+            <Figure alt={`Portraetflaeche ${m.name}`} art="portrait" ratio="3/2" />
+            <div class="team__member-body">
+              <h3 class="team__name">{m.name}</h3>
+              <p class="team__role">{m.role}</p>
+              {m.note && <p class="team__note">{m.note}</p>}
+            </div>
+          </Reveal>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .team__grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+  }
+  @media (width >= 64rem) {
+    .team__grid {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5rem;
+    }
+  }
+
+  .team__title {
+    font-size: clamp(1.875rem, 3.6vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-weight: 500;
+    margin: 0 0 1.25rem;
+    max-inline-size: 18ch;
+  }
+  .team__intro { margin: 0; }
+  .team__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: 1.5rem;
+    color: var(--color-copper-ink);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+  .team__more:hover {
+    color: var(--color-ink);
+    gap: 0.75rem;
+  }
+
+  .team__roster {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  @media (width >= 40rem) {
+    .team__roster {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  .team__member {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .team__member-body { display: grid; gap: 0.25rem; }
+  .team__name {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.005em;
+  }
+  .team__role {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .team__note {
+    margin: 0.5rem 0 0;
+    color: var(--color-ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+</style>

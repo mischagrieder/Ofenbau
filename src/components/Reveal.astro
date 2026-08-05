@@ -1,0 +1,46 @@
+---
+/**
+ * Scroll-Reveal-Wrapper.
+ *
+ * Die eigentlichen Styles liegen global (siehe styles/global.css), damit sie
+ * greifen, auch wenn dieser Wrapper an eine andere Astro-Komponente ausserhalb
+ * dieses Scopes durchreicht. Ein Kind pro Reveal, delay in Millisekunden.
+ */
+interface Props {
+  as?: string;
+  delay?: number;
+  class?: string;
+}
+
+const { as: Tag = 'div', delay = 0, class: className = '' } = Astro.props;
+---
+
+<Tag class:list={['reveal', className]} style={`--reveal-delay:${delay}ms`}>
+  <slot />
+</Tag>
+
+<script is:inline>
+  /* Fallback fuer Browser ohne view timelines. */
+  (function () {
+    if (typeof window === 'undefined') return;
+    if (CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var nodes = document.querySelectorAll('.reveal');
+    if (reduced || !('IntersectionObserver' in window)) {
+      nodes.forEach(function (n) { n.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
+    );
+    nodes.forEach(function (n) { io.observe(n); });
+  })();
+</script>

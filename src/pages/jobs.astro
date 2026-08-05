@@ -1,0 +1,141 @@
+---
+import Base from '~/layouts/Base.astro';
+import Reveal from '~/components/Reveal.astro';
+import Button from '~/components/Button.astro';
+import { jobs, company } from '~/content/site';
+---
+
+<Base
+  title="Offene Stellen"
+  description="Wir suchen Verstärkung als Plattenleger EFZ und Ofenbauer und Plattenleger EFZ. Dätwyler Ofenbau AG, Schmiedrued."
+  active="ueber-uns"
+>
+  <header class="jb-hero">
+    <div class="shell">
+      <span class="eyebrow">Karriere</span>
+      <h1 class="jb-hero__title">{jobs.headline}</h1>
+      <p class="prose-body jb-hero__lead">{jobs.intro}</p>
+    </div>
+  </header>
+
+  <section class="jb-list section">
+    <div class="shell">
+      <ul class="jb-list__ul">
+        {
+          jobs.positions.map((p, i) => (
+            <Reveal as="li" delay={i * 100} class="jb-list__item">
+              <div class="jb-list__head">
+                <p class="jb-list__meta">{p.workload}</p>
+                <h2 class="jb-list__title">{p.title}</h2>
+              </div>
+              <div class="jb-list__body">
+                <ul class="jb-list__points">
+                  <li>Selbständiges Arbeiten in einem eingespielten Team</li>
+                  <li>Vielseitige Aufträge zwischen Ofenbau und Plattenarbeiten</li>
+                  <li>Fortlaufende Weiterbildung, auch bei Herstellerpartnern</li>
+                  <li>Familiäres Betriebsklima, kurze Wege, klare Zuständigkeiten</li>
+                </ul>
+                <p class="jb-list__closing">
+                  Wagen Sie den Schritt, Neues zu erleben und zu lernen. Wir freuen
+                  uns auf Ihre vollständigen Bewerbungsunterlagen.
+                </p>
+                <div class="jb-list__cta">
+                  <Button href={company.emailHref}>Bewerbung senden</Button>
+                  {jobs.pdf && (
+                    <a href={jobs.pdf} class="jb-list__pdf" target="_blank" rel="noopener">
+                      Stelleninserat als PDF
+                    </a>
+                  )}
+                </div>
+              </div>
+            </Reveal>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jb-hero { padding-block: 3.5rem 4rem; border-block-end: 1px solid var(--hairline); }
+  @media (width >= 60rem) { .jb-hero { padding-block: 5rem; } }
+  .jb-hero__title {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    margin: 1rem 0 1.5rem;
+  }
+  .jb-hero__lead { max-inline-size: 50ch; }
+
+  .jb-list__ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; }
+  .jb-list__item {
+    background: var(--color-paper-lift);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-surface);
+    padding: 2rem 1.5rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (width >= 48rem) {
+    .jb-list__item {
+      grid-template-columns: 0.9fr 1.5fr;
+      gap: 3rem;
+      padding: 2.25rem 2.25rem;
+    }
+  }
+  .jb-list__meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--color-copper-ink);
+    margin: 0;
+  }
+  .jb-list__title {
+    font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+    letter-spacing: -0.01em;
+    margin: 0.5rem 0 0;
+    font-weight: 600;
+  }
+
+  .jb-list__points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .jb-list__points li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+    color: var(--color-ink-soft);
+    line-height: 1.6;
+  }
+  .jb-list__points li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.6em;
+    inset-inline-start: 0;
+    inline-size: 8px;
+    block-size: 1px;
+    background: var(--color-copper);
+  }
+  .jb-list__closing {
+    color: var(--color-ink);
+    margin-block-start: 1.25rem;
+    line-height: 1.65;
+  }
+  .jb-list__cta {
+    margin-block-start: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .jb-list__pdf {
+    color: var(--color-ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 0.9375rem;
+  }
+</style>

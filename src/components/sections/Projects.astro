@@ -1,0 +1,187 @@
+---
+/**
+ * Referenzen als horizontale Scroll-Snap-Schiene. Tastaturbedienbar ueber
+ * echte Links. Die Karten sind bewusst gross, damit sich Scrollen lohnt.
+ */
+import { projects } from '~/content/site';
+import Art from '~/components/art/Art.astro';
+---
+
+<section class="projects section" aria-labelledby="projects-title">
+  <div class="shell projects__head">
+    <span class="eyebrow">Referenzen</span>
+    <div class="projects__head-row">
+      <h2 id="projects-title" class="projects__title">Wo unsere Arbeit steht.</h2>
+      <div class="projects__nav" aria-hidden="true">
+        <button type="button" data-projects-scroll="prev" aria-label="Zurück scrollen">
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+            <path d="M15 6H1M1 6L6 1M1 6L6 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" data-projects-scroll="next" aria-label="Weiter scrollen">
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+            <path d="M1 6H15M15 6L10 1M15 6L10 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p class="projects__note prose-body">
+      Echte Projektfotos folgen. Bis dahin zeigen wir die Anlagentypen, wie sie bei uns
+      immer wieder entstehen. Jede Anlage ist ein Einzelstück.
+    </p>
+  </div>
+
+  <div class="projects__rail" data-projects-rail>
+    <div class="projects__track">
+      {
+        projects.map((p, i) => (
+          <article class="project-card">
+            <div class="project-card__media">
+              <Art kind={p.art as any} />
+              <span class="project-card__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">{p.title}</h3>
+              <p class="project-card__detail">{p.detail}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-block-end: 2.5rem;
+  }
+  .projects__head-row {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .projects__title {
+    font-size: clamp(1.875rem, 4vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0;
+  }
+  .projects__nav {
+    display: none;
+    gap: 0.5rem;
+  }
+  @media (width >= 48rem) {
+    .projects__nav {
+      display: flex;
+    }
+  }
+  .projects__nav button {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--color-paper-lift);
+    color: var(--color-ink);
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .projects__nav button:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+  .projects__note {
+    max-inline-size: 52ch;
+  }
+
+  .projects__rail {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(1.25rem, calc((100vw - 82rem) / 2 + 1.25rem));
+    -webkit-overflow-scrolling: touch;
+    padding-block-end: 1rem;
+  }
+  .projects__rail::-webkit-scrollbar { block-size: 4px; }
+  .projects__rail::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-ink) 20%, transparent);
+    border-radius: 999px;
+  }
+
+  .projects__track {
+    display: inline-flex;
+    gap: 1.25rem;
+    padding-inline: max(1.25rem, calc((100vw - 82rem) / 2 + 1.25rem));
+  }
+
+  .project-card {
+    inline-size: clamp(260px, 78vw, 380px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .project-card__media {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--color-paper-lift);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+  }
+  .project-card__media > :global(*) {
+    position: absolute;
+    inset: 0;
+  }
+  .project-card__index {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.875rem;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    color: var(--color-paper);
+    background: color-mix(in srgb, var(--color-ink) 60%, transparent);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+  }
+  .project-card__title {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    margin: 0;
+  }
+  .project-card__detail {
+    color: var(--color-ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    if (typeof document === 'undefined') return;
+    const rail = document.querySelector('[data-projects-rail]');
+    if (!rail) return;
+    const prev = document.querySelector('[data-projects-scroll="prev"]');
+    const next = document.querySelector('[data-projects-scroll="next"]');
+    if (!prev || !next) return;
+
+    function step(dir) {
+      const first = rail.querySelector('.project-card');
+      if (!first) return;
+      const width = first.getBoundingClientRect().width + 20;
+      rail.scrollBy({ left: dir * width, behavior: 'smooth' });
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+  })();
+</script>

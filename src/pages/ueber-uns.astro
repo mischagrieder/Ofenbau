@@ -1,0 +1,193 @@
+---
+import Base from '~/layouts/Base.astro';
+import Reveal from '~/components/Reveal.astro';
+import Figure from '~/components/Figure.astro';
+import Button from '~/components/Button.astro';
+import { company, consulting } from '~/content/site';
+---
+
+<Base
+  title="Über uns"
+  description="Über 30 Jahre Ofenbau und Plattenarbeit im Aargau. Dätwyler Ofenbau AG in Schmiedrued. Beratung bei Ihnen zu Hause und Ausstellung in Schmiedrued."
+  active="ueber-uns"
+>
+  <header class="ub-hero">
+    <div class="shell ub-hero__grid">
+      <div>
+        <span class="eyebrow">Über uns</span>
+        <h1 class="ub-hero__title">
+          Zwei Gewerke, ein Betrieb, seit über {company.experienceYears} Jahren.
+        </h1>
+        <p class="prose-body">
+          Wir bauen Öfen und wir legen Beläge. Beides gehört bei einem sauberen
+          Umbau zusammen und wird deshalb bei uns unter einem Dach gemacht. Das
+          spart Absprachen, verkürzt Bauzeiten und hält die Verantwortung an einer Stelle.
+        </p>
+      </div>
+      <Figure alt="Werkstattstimmung, Kacheln und Naturstein" art="material" ratio="3/2" priority />
+    </div>
+  </header>
+
+  <section class="ub-vals section">
+    <div class="shell ub-vals__grid">
+      <Reveal>
+        <span class="eyebrow">Warum wir</span>
+        <h2 class="ub-vals__title">Drei Überzeugungen, die sich in jeder Anlage wiederfinden.</h2>
+      </Reveal>
+      <ul class="ub-vals__list">
+        <Reveal as="li" class="ub-vals__item">
+          <span class="ub-vals__num" aria-hidden="true">01</span>
+          <h3>Der Untergrund entscheidet</h3>
+          <p>Ein Belag hält so lange wie sein Untergrund. Ein Ofen so lange wie sein Fundament. Was später unsichtbar ist, planen wir mit Vorrang.</p>
+        </Reveal>
+        <Reveal as="li" class="ub-vals__item" delay={100}>
+          <span class="ub-vals__num" aria-hidden="true">02</span>
+          <h3>Kosten vorher, nicht nachher</h3>
+          <p>{consulting.steps[3].body}</p>
+        </Reveal>
+        <Reveal as="li" class="ub-vals__item" delay={200}>
+          <span class="ub-vals__num" aria-hidden="true">03</span>
+          <h3>Material zum Anfassen</h3>
+          <p>Bilder täuschen. Deshalb liegt in unserer Ausstellung in Schmiedrued alles nebeneinander, im gleichen Licht. Sie wählen mit den Augen und den Händen.</p>
+        </Reveal>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ub-cert section on-ink">
+    <div class="shell">
+      <div class="ub-cert__row">
+        <div>
+          <h2 class="ub-cert__title">Ein Betrieb im Aargau, gut vernetzt.</h2>
+          <p class="ub-cert__body">
+            Wir sind Mitglied bei Minergie und Holzenergie Schweiz und arbeiten
+            als Vertriebspartner von Hafnertec. Diese Vernetzung heisst für Sie:
+            geprüfte Systeme, aktuelle Normen und Zugriff auf Ersatzteile,
+            auch nach vielen Jahren.
+          </p>
+        </div>
+        <div class="ub-cert__facts">
+          <div>
+            <p class="ub-cert__facts-label">Gegründet</p>
+            <p class="ub-cert__facts-value">{company.foundedAg}</p>
+          </div>
+          <div>
+            <p class="ub-cert__facts-label">Erfahrung</p>
+            <p class="ub-cert__facts-value">über {company.experienceYears} Jahre</p>
+          </div>
+          <div>
+            <p class="ub-cert__facts-label">Ausstellung</p>
+            <p class="ub-cert__facts-value">{company.showroomArea}</p>
+          </div>
+          <div>
+            <p class="ub-cert__facts-label">UID</p>
+            <p class="ub-cert__facts-value">{company.uid}</p>
+          </div>
+        </div>
+      </div>
+      <div class="ub-cert__cta">
+        <Button href="/kontakt" variant="secondary" class="ub-cert__button">Ausstellung besuchen</Button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ub-hero { padding-block: 3.5rem 4rem; border-block-end: 1px solid var(--hairline); }
+  @media (width >= 60rem) { .ub-hero { padding-block: 5rem; } }
+  .ub-hero__grid {
+    display: grid; gap: 3rem;
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+  @media (width >= 60rem) {
+    .ub-hero__grid { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; }
+  }
+  .ub-hero__title {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    margin: 1rem 0 1.5rem;
+    max-inline-size: 20ch;
+  }
+
+  .ub-vals__grid { display: grid; gap: 3rem; }
+  @media (width >= 64rem) {
+    .ub-vals__grid { grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
+  }
+  .ub-vals__title {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0.75rem 0 0;
+    max-inline-size: 18ch;
+  }
+  .ub-vals__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; }
+  @media (width >= 48rem) {
+    .ub-vals__list { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  }
+  .ub-vals__item {
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--hairline);
+    display: grid;
+    gap: 0.5rem;
+  }
+  .ub-vals__num {
+    font-family: var(--font-mono);
+    color: var(--color-copper);
+    font-size: 0.875rem;
+    letter-spacing: 0.12em;
+  }
+  .ub-vals__item h3 { font-size: 1.1875rem; margin: 0.25rem 0 0.375rem; }
+  .ub-vals__item p { color: var(--color-ink-soft); margin: 0; line-height: 1.65; }
+
+  .ub-cert { background: var(--color-ink); color: var(--color-paper); }
+  .ub-cert__row {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  @media (width >= 60rem) {
+    .ub-cert__row { grid-template-columns: 1.2fr 1fr; gap: 5rem; }
+  }
+  .ub-cert__title {
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0 0 1rem;
+    max-inline-size: 20ch;
+  }
+  .ub-cert__body {
+    color: color-mix(in srgb, var(--color-paper) 76%, transparent);
+    line-height: 1.65;
+    margin: 0;
+  }
+  .ub-cert__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
+  .ub-cert__facts-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    margin: 0 0 0.375rem;
+  }
+  .ub-cert__facts-value {
+    font-size: 1.125rem;
+    font-weight: 500;
+    margin: 0;
+    color: var(--color-paper);
+  }
+  .ub-cert__cta { margin-block-start: 2.5rem; }
+  .ub-cert__button {
+    color: var(--color-paper) !important;
+    border-color: var(--color-paper) !important;
+  }
+  .ub-cert__button:hover {
+    background: var(--color-paper) !important;
+    color: var(--color-ink) !important;
+  }
+</style>

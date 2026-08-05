@@ -1,0 +1,156 @@
+---
+/**
+ * Beratungsablauf. Der eigentliche Verkaufsgrund des Betriebs.
+ * Vollflaechig anthrazit, editorial, grosse Kupferziffern, keine Karten.
+ */
+import { consulting } from '~/content/site';
+import Reveal from '~/components/Reveal.astro';
+import Button from '~/components/Button.astro';
+---
+
+<section class="consult on-ink section" aria-labelledby="consult-title">
+  <div class="shell consult__grid">
+    <div class="consult__head">
+      <h2 id="consult-title" class="consult__title">
+        {consulting.headline}
+      </h2>
+      <p class="consult__intro">{consulting.intro}</p>
+      <div class="consult__cta">
+        <Button variant="secondary" href={consulting.cta.href} class="consult__button">
+          {consulting.cta.label}
+        </Button>
+      </div>
+    </div>
+
+    <ol class="consult__steps">
+      {
+        consulting.steps.map((step, i) => (
+          <Reveal as="li" delay={i * 100} class="consult__step">
+            <span class="consult__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="consult__step-body">
+              <h3 class="consult__step-title">{step.title}</h3>
+              <p class="consult__step-text">{step.body}</p>
+            </div>
+          </Reveal>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .consult {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .consult::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(50% 40% at 90% 10%, color-mix(in srgb, var(--color-copper) 12%, transparent), transparent 65%),
+      radial-gradient(70% 60% at 10% 100%, color-mix(in srgb, var(--color-copper) 6%, transparent), transparent 60%);
+    pointer-events: none;
+  }
+  .consult > * { position: relative; }
+
+  .consult__grid {
+    display: grid;
+    gap: 3.5rem;
+    grid-template-columns: 1fr;
+  }
+  @media (width >= 64rem) {
+    .consult__grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+  }
+
+  .consult__title {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0 0 1.5rem;
+    max-inline-size: 16ch;
+  }
+  .consult__intro {
+    color: color-mix(in srgb, var(--color-paper) 78%, transparent);
+    line-height: 1.7;
+    font-size: 1.0625rem;
+    margin: 0;
+    max-inline-size: 36rem;
+  }
+  .consult__cta {
+    margin-block-start: 2rem;
+  }
+  .consult__button {
+    color: var(--color-paper) !important;
+    border-color: var(--color-paper) !important;
+  }
+  .consult__button:hover {
+    background: var(--color-paper) !important;
+    color: var(--color-ink) !important;
+  }
+
+  .consult__steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 2.25rem;
+    counter-reset: step;
+  }
+  @media (width >= 48rem) {
+    .consult__steps {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+      row-gap: 2.75rem;
+    }
+  }
+
+  .consult__step {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding-block: 0.5rem;
+    border-block-start: 1px solid var(--hairline-invert);
+    padding-block-start: 1.5rem;
+  }
+
+  .consult__num {
+    font-family: var(--font-mono);
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--color-copper);
+    font-weight: 400;
+    flex-shrink: 0;
+  }
+  @media (width >= 48rem) {
+    .consult__num {
+      font-size: 3rem;
+    }
+  }
+
+  .consult__step-body {
+    display: grid;
+    gap: 0.625rem;
+  }
+  .consult__step-title {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    margin: 0;
+    color: var(--color-paper);
+  }
+  .consult__step-text {
+    color: color-mix(in srgb, var(--color-paper) 72%, transparent);
+    line-height: 1.65;
+    font-size: 0.9375rem;
+    margin: 0;
+    max-inline-size: 34rem;
+  }
+</style>

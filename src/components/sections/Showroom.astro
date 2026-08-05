@@ -1,0 +1,180 @@
+---
+/**
+ * Ausstellung. Musterband unten, das die Materialpalette zeigt und die
+ * Ausstellung ins Bild rueckt. Bewusst kein Sektionslabel, das Bild ist die Aussage.
+ */
+import { showroom, company } from '~/content/site';
+import Reveal from '~/components/Reveal.astro';
+import Button from '~/components/Button.astro';
+---
+
+<section class="showroom section" aria-labelledby="showroom-title">
+  <div class="shell showroom__grid">
+    <Reveal class="showroom__col-text">
+      <h2 id="showroom-title" class="showroom__title">{showroom.headline}</h2>
+      <p class="showroom__body prose-body">{showroom.body}</p>
+
+      <dl class="showroom__facts">
+        <div>
+          <dt>Fläche</dt>
+          <dd>{company.showroomArea}</dd>
+        </div>
+        <div>
+          <dt>Besuch</dt>
+          <dd>Nach Vereinbarung</dd>
+        </div>
+        <div>
+          <dt>Standort</dt>
+          <dd>{company.address.street}, {company.address.postalCode} {company.address.city}</dd>
+        </div>
+      </dl>
+
+      <div class="showroom__cta">
+        <Button href={showroom.cta.href}>{showroom.cta.label}</Button>
+      </div>
+    </Reveal>
+
+    <Reveal class="showroom__col-band" delay={120}>
+      <div class="showroom__band" role="img" aria-label="Materialstreifen: Granit, Sandstein, Kachel, Speckstein, Keramik">
+        {
+          showroom.materials.map((m, i) => {
+            // Luminanz grob berechnen, um die Textfarbe passend zu waehlen.
+            const hex = m.tone.replace('#', '');
+            const r = parseInt(hex.slice(0, 2), 16);
+            const g = parseInt(hex.slice(2, 4), 16);
+            const b = parseInt(hex.slice(4, 6), 16);
+            const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            const dark = lum > 0.55;
+            return (
+              <div
+                class:list={['showroom__slat', dark && 'showroom__slat--dark']}
+                style={`background:${m.tone};`}
+              >
+                <span class="showroom__slat-name">{m.name}</span>
+                <span class="showroom__slat-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+            );
+          })
+        }
+      </div>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .showroom {
+    background: var(--color-paper-lift);
+    border-block: 1px solid var(--hairline);
+  }
+
+  .showroom__grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+  @media (width >= 64rem) {
+    .showroom__grid {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+    }
+  }
+
+  .showroom__title {
+    font-size: clamp(1.875rem, 3.8vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0 0 1.5rem;
+    max-inline-size: 20ch;
+  }
+
+  .showroom__facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 1.25rem 0;
+    border-block: 1px solid var(--hairline);
+  }
+  @media (width >= 30rem) {
+    .showroom__facts {
+      grid-template-columns: auto auto 1fr;
+      gap: 2.5rem;
+    }
+  }
+  .showroom__facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    margin-block-end: 0.25rem;
+  }
+  .showroom__facts dd {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .showroom__band {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 6px;
+    block-size: 100%;
+    min-block-size: 420px;
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+  }
+  @media (width >= 64rem) {
+    .showroom__band {
+      min-block-size: 540px;
+    }
+  }
+  .showroom__slat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+    color: var(--color-paper);
+    transition: flex 0.6s var(--ease-out-soft, ease-out);
+  }
+  .showroom__slat:hover {
+    /* Erweitert sich sanft im Kontext des Bandes */
+    filter: brightness(1.05);
+  }
+  .showroom__slat::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.2));
+    pointer-events: none;
+  }
+  .showroom__slat > * { position: relative; z-index: 1; }
+  .showroom__slat-name {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: var(--color-paper);
+  }
+  .showroom__slat-index {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--color-paper) 62%, transparent);
+    text-align: end;
+  }
+  /* Auf hellen Streifen invertierte Textfarbe. */
+  .showroom__slat--dark { color: var(--color-ink); }
+  .showroom__slat--dark .showroom__slat-name { color: var(--color-ink); }
+  .showroom__slat--dark .showroom__slat-index { color: color-mix(in srgb, var(--color-ink) 62%, transparent); }
+  .showroom__slat--dark::after {
+    background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(0,0,0,0.05));
+  }
+</style>

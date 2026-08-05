@@ -1,0 +1,260 @@
+@import 'tailwindcss';
+
+/* Selbst gehostete variable Schriften. Kein externer Font-Request. */
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/*
+  Design-Tokens.
+
+  Die Marke ist eine feste Vierfarb-Identitaet. Die Seite laeuft bewusst nur
+  in einem Farbschema, deshalb steht color-scheme auf light. Der dunkle
+  Ankerabschnitt und der Footer liefern den Kontrastmoment.
+*/
+@theme {
+  --color-ink: #1f1f1f;
+  --color-ink-soft: #4a4a4a;
+  --color-paper: #f8f6f2;
+  --color-paper-lift: #ffffff;
+  --color-copper: #c96b2c;
+  --color-copper-ink: #a7551e;
+
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  /*
+    Ein einziges Radius-System.
+    Flaechen und Karten 12px, Buttons und Eingabefelder 8px. Keine Pillen.
+  */
+  --radius-surface: 12px;
+  --radius-control: 8px;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    --hairline: color-mix(in srgb, var(--color-ink) 10%, transparent);
+    --hairline-strong: color-mix(in srgb, var(--color-ink) 18%, transparent);
+    --hairline-invert: color-mix(in srgb, var(--color-paper) 16%, transparent);
+
+    /* Vertikaler Rhythmus. Ein Wert, ueberall verwendet. */
+    --section-y: 5rem;
+  }
+
+  @media (width >= 48rem) {
+    :root {
+      --section-y: 7rem;
+    }
+  }
+
+  @media (width >= 80rem) {
+    :root {
+      --section-y: 9rem;
+    }
+  }
+
+  * {
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Damit Sprungmarken nicht unter dem klebenden Kopf landen. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /*
+    Fokusring. 2px copper-ink auf hellen Flaechen, 2px copper auf dunklen.
+    Beide Werte sind gegen ihren Untergrund geprueft.
+  */
+  :focus-visible {
+    outline: 2px solid var(--color-copper-ink);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .on-ink :focus-visible {
+    outline-color: var(--color-copper);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-copper) 26%, transparent);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Bewegung ist optional. Reduziert bedeutet vollstaendig aus. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Ein Container fuer die ganze Seite. Keine Sonderbreiten pro Abschnitt. */
+  .shell {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (width >= 48rem) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  @media (width >= 80rem) {
+    .shell {
+      padding-inline: 4rem;
+    }
+  }
+
+  .section {
+    padding-block: var(--section-y);
+  }
+
+  /*
+    Sektionslabel. Budget laut Plan: hoechstens drei auf der Startseite.
+    Kupfer ist hier zulaessig, weil die Groesse ueber 24px liegt und die
+    Farbe nur als Punkt davor erscheint.
+  */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background-color: var(--color-copper);
+  }
+
+  .on-ink .eyebrow {
+    color: color-mix(in srgb, var(--color-paper) 72%, transparent);
+  }
+
+  /*
+    Scroll-Reveal. Regeln stehen global, damit sie greifen, auch wenn eine
+    Wrapper-Komponente die Klasse an ein Kind weitergibt, das ausserhalb
+    des Astro-Scopes der Wrapper-Komponente rendert.
+  */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.9s var(--ease-out-soft, ease-out) var(--reveal-delay, 0ms),
+      transform 0.9s var(--ease-out-soft, ease-out) var(--reveal-delay, 0ms);
+  }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    @keyframes reveal-fade {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: none; }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Fliesstext. Eine Klasse, damit Maximalbreite und Farbe nie abweichen. */
+  .prose-body {
+    color: var(--color-ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    max-width: 65ch;
+  }
+
+  @media (width >= 48rem) {
+    .prose-body {
+      font-size: 1.125rem;
+    }
+  }
+
+  .on-ink .prose-body {
+    color: color-mix(in srgb, var(--color-paper) 76%, transparent);
+  }
+
+  .prose-body a {
+    color: var(--color-copper-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .prose-body a:hover {
+    color: var(--color-ink);
+  }
+
+  .on-ink .prose-body a {
+    color: var(--color-copper);
+  }
+
+  .on-ink .prose-body a:hover {
+    color: var(--color-paper);
+  }
+}

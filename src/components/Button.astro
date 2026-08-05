@@ -1,0 +1,72 @@
+---
+/**
+ * Ein Button-Baustein fuer die ganze Seite.
+ *
+ * Kupfer als Textfarbe erreicht auf warmweissem Grund nur rund 4:1. Fuer
+ * Fliesstextgroesse ist das zu wenig. Deshalb ist der primaere CTA immer
+ * anthrazit mit hellem Text. Kupfer bleibt Rahmen, Icon oder grosse Ziffer.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'secondary' | 'ghost' | 'ghost-invert';
+
+interface Props extends HTMLAttributes<'a'>, HTMLAttributes<'button'> {
+  variant?: Variant;
+  href?: string;
+  as?: 'a' | 'button';
+  arrow?: boolean;
+  full?: boolean;
+}
+
+const {
+  variant = 'primary',
+  href,
+  as = href ? 'a' : 'button',
+  arrow = true,
+  full = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const base =
+  'group inline-flex items-center justify-center gap-3 rounded-[8px] px-6 py-3.5 text-[0.9375rem] font-medium leading-none transition-[background,color,border] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2';
+
+const styles: Record<Variant, string> = {
+  primary:
+    'bg-ink text-paper hover:bg-[#101010] active:translate-y-px focus-visible:outline-copper-ink',
+  secondary:
+    'border border-ink text-ink hover:bg-ink hover:text-paper focus-visible:outline-copper-ink',
+  ghost:
+    'text-ink underline underline-offset-[6px] decoration-copper decoration-2 hover:decoration-copper-ink px-0 py-1.5',
+  'ghost-invert':
+    'text-paper underline underline-offset-[6px] decoration-copper hover:decoration-paper px-0 py-1.5',
+};
+
+const cls = [base, styles[variant], full ? 'w-full' : '', className].filter(Boolean).join(' ');
+
+const Tag = as;
+---
+
+<Tag class={cls} href={href} {...rest}>
+  <slot />
+  {
+    arrow && variant !== 'ghost' && variant !== 'ghost-invert' && (
+      <svg
+        width="14"
+        height="10"
+        viewBox="0 0 14 10"
+        fill="none"
+        aria-hidden="true"
+        class="transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
+      >
+        <path
+          d="M1 5H13M13 5L9 1M13 5L9 9"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    )
+  }
+</Tag>

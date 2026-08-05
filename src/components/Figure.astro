@@ -1,0 +1,91 @@
+---
+/**
+ * Bildplatz.
+ *
+ * Ist `src` gesetzt, wird ein optimiertes Bild aus astro:assets ausgeliefert.
+ * Ansonsten zeigt die Komponente die passende Grafik aus components/art/,
+ * im identischen Seitenverhaeltnis. Der Wechsel auf echte Fotos ist damit
+ * ein Einzeiler pro Platz.
+ */
+import { Image } from 'astro:assets';
+import Art from '~/components/art/Art.astro';
+import type { ArtKind } from '~/components/art/art-kind';
+
+interface Props {
+  alt: string;
+  ratio?: '4/5' | '3/2' | '2/3' | '1/1' | '16/9' | '5/4';
+  art?: ArtKind;
+  src?: ImageMetadata;
+  priority?: boolean;
+  class?: string;
+  rounded?: boolean;
+  caption?: string;
+}
+
+const {
+  alt,
+  ratio = '3/2',
+  art = 'material',
+  src,
+  priority = false,
+  class: className = '',
+  rounded = true,
+  caption,
+} = Astro.props;
+---
+
+<figure class:list={['figure', className]}>
+  <div
+    class:list={['figure__frame', rounded && 'figure__frame--rounded']}
+    style={`aspect-ratio: ${ratio}`}
+  >
+    {src ? (
+      <Image
+        src={src}
+        alt={alt}
+        widths={[480, 768, 1200, 1600, 2000]}
+        sizes="(min-width: 1200px) 900px, (min-width: 768px) 60vw, 100vw"
+        formats={['avif', 'webp']}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        class="figure__image"
+      />
+    ) : (
+      <Art kind={art} label={alt} class="figure__art" />
+    )}
+  </div>
+  {caption && <figcaption class="figure__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin: 0;
+  }
+  .figure__frame {
+    position: relative;
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--color-paper) 92%, var(--color-ink) 8%);
+  }
+  .figure__frame--rounded {
+    border-radius: var(--radius-surface);
+  }
+  .figure__image {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .figure__art {
+    position: absolute;
+    inset: 0;
+  }
+  .figure__caption {
+    margin-block-start: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-soft);
+  }
+</style>

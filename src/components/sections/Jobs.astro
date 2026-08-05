@@ -1,0 +1,154 @@
+---
+/**
+ * Stellenband. Auf der Altseite als Grafik eingebettet, hier als echter
+ * Textabschnitt. Schmales Band, warmer Grund, dezenter Kupferanker.
+ */
+import { jobs } from '~/content/site';
+import Button from '~/components/Button.astro';
+---
+
+<section class="jobs section" aria-labelledby="jobs-title">
+  <div class="shell jobs__panel">
+    <div class="jobs__col-left">
+      <span class="jobs__tag">Karriere</span>
+      <h2 id="jobs-title" class="jobs__title">{jobs.headline}</h2>
+      <p class="prose-body jobs__intro">{jobs.intro}</p>
+    </div>
+
+    <ul class="jobs__list">
+      {
+        jobs.positions.map((p) => (
+          <li class="jobs__item">
+            <div>
+              <p class="jobs__item-title">{p.title}</p>
+              <p class="jobs__item-meta">{p.workload}</p>
+            </div>
+            <a href="/jobs" class="jobs__item-link" aria-label={`Details zur Stelle ${p.title}`}>
+              Details
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="jobs__cta">
+      <Button href="/jobs" variant="primary">Alle Stellen ansehen</Button>
+      {jobs.pdf && (
+        <a href={jobs.pdf} class="jobs__pdf" target="_blank" rel="noopener">
+          Stelleninserat als PDF
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .jobs {
+    background: var(--color-paper);
+  }
+  .jobs__panel {
+    background: var(--color-paper-lift);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-surface);
+    padding: 2rem 1.5rem;
+    display: grid;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (width >= 48rem) {
+    .jobs__panel {
+      padding: 3rem 3rem;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+  }
+  .jobs__panel::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: 3px;
+    background: var(--color-copper);
+    opacity: 0.9;
+  }
+
+  .jobs__tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-copper-ink);
+    margin-block-end: 1rem;
+  }
+  .jobs__title {
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-weight: 500;
+    margin: 0 0 0.75rem;
+  }
+  .jobs__intro { margin: 0; }
+
+  .jobs__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+  .jobs__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.125rem 0;
+    border-block-end: 1px solid var(--hairline);
+  }
+  .jobs__item:first-child { border-block-start: 1px solid var(--hairline); }
+  .jobs__item-title {
+    margin: 0 0 3px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .jobs__item-meta {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+  .jobs__item-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-copper-ink);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+    transition: gap 0.2s ease;
+  }
+  .jobs__item-link:hover { color: var(--color-ink); gap: 0.75rem; }
+
+  .jobs__cta {
+    grid-column: 1 / -1;
+    margin-block-start: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .jobs__pdf {
+    color: var(--color-ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 0.9375rem;
+  }
+</style>

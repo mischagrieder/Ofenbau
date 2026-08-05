@@ -1,0 +1,67 @@
+---
+/**
+ * Zertifikatsleiste. Auf der Altseite steht sie ganz unten. Hier direkt
+ * unter dem Hero, wo sie Vertrauen aufbaut. Wortmarken statt nachgezeichneter
+ * Logos, bis echte SVG vorliegen. Keine Kategorielabel darunter.
+ */
+import { certifications } from '~/content/site';
+---
+
+<section class="certs" aria-label="Mitgliedschaften und Partnerschaften">
+  <div class="shell">
+    <ul class="certs__list">
+      {
+        certifications.map((c) => (
+          <li class="certs__item">
+            <span class="certs__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                <path d="M12 2 L14 8 L20 8 L15 12 L17 18 L12 14 L7 18 L9 12 L4 8 L10 8 Z" fill="currentColor" opacity="0.15"/>
+                <path d="M12 2 L14 8 L20 8 L15 12 L17 18 L12 14 L7 18 L9 12 L4 8 L10 8 Z" stroke="currentColor" stroke-width="1" fill="none"/>
+              </svg>
+            </span>
+            <span class="certs__name">{c.name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .certs {
+    padding-block: 2.25rem;
+    border-block: 1px solid var(--hairline);
+    background: color-mix(in srgb, var(--color-paper) 96%, var(--color-ink) 4%);
+  }
+  .certs__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.25rem 3rem;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink);
+  }
+  .certs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--color-ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+  .certs__item:hover {
+    color: var(--color-ink);
+  }
+  .certs__mark {
+    color: var(--color-copper);
+  }
+  .certs__name {
+    color: inherit;
+  }
+</style>

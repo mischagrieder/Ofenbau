@@ -1,0 +1,64 @@
+---
+/**
+ * Positionierungs-Abschnitt. Grosser Textsatz, kein Kartencontainer.
+ * Die Headline ist unmittelbar aus der Altseite uebernommen.
+ */
+import { positioning } from '~/content/site';
+import Reveal from '~/components/Reveal.astro';
+---
+
+<section class="pos section">
+  <div class="shell pos__grid">
+    <Reveal class="pos__col-heading">
+      <h2 class="pos__title">{positioning.headline}</h2>
+    </Reveal>
+
+    <div class="pos__col-body">
+      {positioning.paragraphs.map((p, i) => (
+        <Reveal delay={i * 120}>
+          <p class="pos__paragraph">{p}</p>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pos__grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+  }
+  @media (width >= 60rem) {
+    .pos__grid {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+  }
+  .pos__title {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0;
+    max-inline-size: 22ch;
+  }
+  .pos__col-body {
+    display: grid;
+    gap: 1.25rem;
+    align-self: end;
+  }
+  .pos__paragraph {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+    margin: 0;
+    max-inline-size: 42rem;
+  }
+  @media (width >= 48rem) {
+    .pos__paragraph {
+      font-size: 1.125rem;
+    }
+  }
+</style>

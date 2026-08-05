@@ -1,0 +1,360 @@
+---
+/**
+ * Layout fuer Leistungsseiten. Speist sich aus einem ServicePage-Eintrag in
+ * site.ts. Struktur ist konsistent, ohne wie eine Vorlage zu wirken:
+ * Kopf, Nutzenraster, Materialstreifen, verwandte Leistungen, CTA.
+ */
+import Base from '~/layouts/Base.astro';
+import Figure from '~/components/Figure.astro';
+import Reveal from '~/components/Reveal.astro';
+import Button from '~/components/Button.astro';
+import { getServicePage, servicePages, paths } from '~/content/site';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const page = getServicePage(slug);
+if (!page) throw new Error(`Unbekannte Leistungsseite: ${slug}`);
+
+const path = paths.find((p) => p.id === page.path)!;
+const related = page.related
+  .map((rel) => servicePages.find((p) => p.slug === rel))
+  .filter((p): p is (typeof servicePages)[number] => Boolean(p) && p!.slug !== page.slug);
+---
+
+<Base title={`${page.title}`} description={page.metaDescription} active={page.path === 'feuer' ? 'ofenbau' : 'plattenbelaege'}>
+  <article>
+    <header class="lp-hero">
+      <div class="shell lp-hero__grid">
+        <div class="lp-hero__intro">
+          <a href={path.href} class="lp-hero__crumb">
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+              <path d="M13 5H1M1 5L5 1M1 5L5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Zurück zu {path.title}
+          </a>
+          <h1 class="lp-hero__title">{page.title}</h1>
+          <p class="lp-hero__lead">{page.lead}</p>
+          <div class="lp-hero__cta">
+            <Button href="/kontakt">Beratung vereinbaren</Button>
+            <Button href="#leistung-details" variant="ghost" arrow={false}>Zu den Details</Button>
+          </div>
+        </div>
+        <Figure alt={`${page.title}, Motiv`} art={page.art as any} ratio="4/5" priority />
+      </div>
+    </header>
+
+    <section class="lp-points section" id="leistung-details">
+      <div class="shell lp-points__grid">
+        <div class="lp-points__head">
+          <span class="eyebrow">Was Sie erwartet</span>
+          <h2 class="lp-points__title">Vier Punkte, die den Unterschied machen.</h2>
+        </div>
+        <ul class="lp-points__list">
+          {
+            page.points.map((point, i) => (
+              <Reveal as="li" delay={i * 80} class="lp-points__item">
+                <span class="lp-points__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 class="lp-points__item-title">{point.title}</h3>
+                  <p class="lp-points__item-text">{point.body}</p>
+                </div>
+              </Reveal>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    {
+      page.variants && page.variants.length > 0 && (
+        <section class="lp-variants section">
+          <div class="shell">
+            <div class="lp-variants__head">
+              <span class="eyebrow">Auswahl</span>
+              <h2 class="lp-variants__title">Verfügbar in vielen Varianten.</h2>
+            </div>
+            <ul class="lp-variants__list">
+              {page.variants.map((v) => (
+                <li class="lp-variants__chip">{v}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      related.length > 0 && (
+        <section class="lp-related section">
+          <div class="shell">
+            <div class="lp-related__head">
+              <span class="eyebrow">Passt zusammen</span>
+              <h2 class="lp-related__title">Wir denken über die Grenzen eines Gewerks hinaus.</h2>
+            </div>
+            <ul class="lp-related__list">
+              {related.map((rel) => (
+                <li>
+                  <a href={`/${rel.slug}`} class="lp-related__card">
+                    <div class="lp-related__media">
+                      <Figure alt={rel.title} art={rel.art as any} ratio="3/2" />
+                    </div>
+                    <div class="lp-related__body">
+                      <h3>{rel.title}</h3>
+                      <p>{rel.lead.split('.')[0]}.</p>
+                      <span class="lp-related__more">
+                        Mehr erfahren
+                        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                          <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="lp-final on-ink section">
+      <div class="shell lp-final__row">
+        <div>
+          <h2 class="lp-final__title">Wir kommen zu Ihnen, statt Sie ins Büro zu bitten.</h2>
+          <p class="lp-final__body">
+            Ein erster, unverbindlicher Besuch. Wir sehen den Raum, hören Ihre Idee und
+            zeigen Ihnen in wenigen Tagen unser 3D-Modell Ihrer Anlage.
+          </p>
+        </div>
+        <div class="lp-final__cta">
+          <Button href="/kontakt" variant="secondary" class="lp-final__button">Termin vereinbaren</Button>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .lp-hero {
+    padding-block: 3.5rem 4rem;
+    background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-lift) 100%);
+    border-block-end: 1px solid var(--hairline);
+  }
+  @media (width >= 60rem) {
+    .lp-hero { padding-block: 5rem; }
+  }
+  .lp-hero__grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+  @media (width >= 60rem) {
+    .lp-hero__grid { grid-template-columns: 1.1fr 0.9fr; gap: 5rem; }
+  }
+  .lp-hero__intro { display: grid; gap: 1.5rem; max-inline-size: 40rem; }
+  .lp-hero__crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    font-size: 0.875rem;
+  }
+  .lp-hero__crumb:hover { color: var(--color-copper-ink); }
+  .lp-hero__title {
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    margin: 0;
+  }
+  .lp-hero__lead {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+    max-inline-size: 34rem;
+    margin: 0;
+  }
+  .lp-hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-block-start: 0.5rem; }
+
+  .lp-points {
+    background: var(--color-paper);
+  }
+  .lp-points__grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+  }
+  @media (width >= 64rem) {
+    .lp-points__grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+  .lp-points__title {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0.75rem 0 0;
+  }
+  .lp-points__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 2rem;
+  }
+  .lp-points__item {
+    display: flex;
+    gap: 1.25rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--hairline);
+  }
+  .lp-points__num {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    color: var(--color-copper);
+    line-height: 1;
+    padding-block-start: 4px;
+    flex-shrink: 0;
+  }
+  .lp-points__item-title {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    margin: 0 0 0.5rem;
+  }
+  .lp-points__item-text {
+    color: var(--color-ink-soft);
+    line-height: 1.65;
+    margin: 0;
+    max-inline-size: 46rem;
+  }
+
+  .lp-variants {
+    background: var(--color-paper-lift);
+    border-block: 1px solid var(--hairline);
+  }
+  .lp-variants__head { display: grid; gap: 1rem; margin-block-end: 2rem; }
+  .lp-variants__title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    font-weight: 500;
+    margin: 0;
+    max-inline-size: 22ch;
+  }
+  .lp-variants__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+  .lp-variants__chip {
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-control);
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .lp-variants__chip:hover {
+    background: var(--color-paper-lift);
+    border-color: var(--color-copper);
+  }
+
+  .lp-related__head { display: grid; gap: 1rem; margin-block-end: 2.5rem; }
+  .lp-related__title {
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0;
+    max-inline-size: 24ch;
+  }
+  .lp-related__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (width >= 48rem) {
+    .lp-related__list { grid-template-columns: repeat(3, 1fr); }
+  }
+  .lp-related__card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    background: var(--color-paper-lift);
+    block-size: 100%;
+  }
+  .lp-related__card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-copper);
+  }
+  .lp-related__body { padding: 1.25rem; display: grid; gap: 0.5rem; }
+  .lp-related__body h3 { font-size: 1.125rem; margin: 0; }
+  .lp-related__body p { color: var(--color-ink-soft); font-size: 0.9375rem; margin: 0; line-height: 1.55; }
+  .lp-related__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: 0.5rem;
+    color: var(--color-copper-ink);
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+
+  .lp-final {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .lp-final__row {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+    align-items: end;
+  }
+  @media (width >= 60rem) {
+    .lp-final__row { grid-template-columns: 1.4fr auto; gap: 4rem; }
+  }
+  .lp-final__title {
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 0 0 1rem;
+    max-inline-size: 22ch;
+    color: var(--color-paper);
+  }
+  .lp-final__body {
+    color: color-mix(in srgb, var(--color-paper) 76%, transparent);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0;
+    max-inline-size: 46rem;
+  }
+  .lp-final__button {
+    color: var(--color-paper) !important;
+    border-color: var(--color-paper) !important;
+  }
+  .lp-final__button:hover {
+    background: var(--color-paper) !important;
+    color: var(--color-ink) !important;
+  }
+</style>

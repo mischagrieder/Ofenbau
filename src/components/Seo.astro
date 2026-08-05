@@ -1,0 +1,80 @@
+---
+/**
+ * Meta-Kopf und Open Graph.
+ *
+ * Der LocalBusiness-Datensatz stimmt mit site.ts ueberein und wird nur einmal
+ * pro Seite ausgeliefert. Preload-Hints fuer die Anzeige-Achse der Schrift
+ * werden hier vergeben, weil sie zum Kopf gehoeren.
+ */
+import { SITE_URL, company } from '~/content/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { title, description, path, ogImage = '/og-default.png', noindex = false } = Astro.props;
+
+const url = new URL(path, SITE_URL).toString();
+const canonical = url.replace(/\/$/, '') || SITE_URL;
+const image = new URL(ogImage, SITE_URL).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${SITE_URL}#business`,
+  name: company.name,
+  url: SITE_URL,
+  telephone: `+41 ${company.phone.replace(/^0/, '').replace(/\s/g, ' ')}`,
+  email: company.email,
+  vatID: company.uid,
+  areaServed: 'Aargau, Schweiz',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.address.street,
+    postalCode: company.address.postalCode,
+    addressLocality: company.address.city,
+    addressRegion: company.address.region,
+    addressCountry: company.address.countryCode,
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    description: company.openingNote,
+  },
+  foundingDate: String(company.foundedAg),
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f8f6f2" />
+<meta name="format-detection" content="telephone=no" />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={company.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:locale" content="de_CH" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="alternate icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

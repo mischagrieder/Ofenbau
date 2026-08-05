@@ -1,0 +1,192 @@
+---
+/**
+ * Kontakt-Split am Fuss der Startseite. Formular links, Adresse rechts.
+ * Vollstaendiges Formular liegt auf /kontakt, hier ein verdichteter Einstieg.
+ */
+import { company } from '~/content/site';
+---
+
+<section class="contact-cta section" aria-labelledby="contact-cta-title">
+  <div class="shell contact-cta__grid">
+    <div class="contact-cta__col-text">
+      <span class="eyebrow">Kontakt</span>
+      <h2 id="contact-cta-title" class="contact-cta__title">
+        Sagen Sie uns, was Sie sich vorstellen.
+      </h2>
+      <p class="prose-body">
+        Ob eine erste Idee oder ein fertiger Grundriss. Wir hören zu,
+        besuchen Sie zu Hause und zeigen Ihnen bei Ihrer zweiten
+        Besprechung in Schmiedrued Material zum Anfassen.
+      </p>
+      <div class="contact-cta__lines">
+        <a href={company.phoneHref} class="contact-cta__line">
+          <span class="contact-cta__line-label">Telefon</span>
+          <span class="contact-cta__line-value">{company.phone}</span>
+        </a>
+        <a href={company.emailHref} class="contact-cta__line">
+          <span class="contact-cta__line-label">E-Mail</span>
+          <span class="contact-cta__line-value">{company.email}</span>
+        </a>
+        <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" class="contact-cta__line">
+          <span class="contact-cta__line-label">Adresse</span>
+          <span class="contact-cta__line-value">
+            {company.address.street}, {company.address.postalCode} {company.address.city}
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="contact-cta__panel">
+      <p class="contact-cta__panel-eyebrow">Nächster Schritt</p>
+      <p class="contact-cta__panel-title">Termin für einen Besuch bei Ihnen zu Hause</p>
+      <p class="contact-cta__panel-body">
+        Wir kommen mit Musterplatten, Katalog und einer Ahnung, was in Ihrem Raum
+        möglich ist. Das erste Gespräch ist unverbindlich und kostet nichts.
+      </p>
+      <a href="/kontakt" class="contact-cta__panel-cta">
+        Formular öffnen
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+          <path d="M1 6H15M15 6L10 1M15 6L10 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <p class="contact-cta__panel-note">{company.openingNote}</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .contact-cta {
+    background: var(--color-paper-lift);
+    border-block-start: 1px solid var(--hairline);
+  }
+  .contact-cta__grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+  }
+  @media (width >= 64rem) {
+    .contact-cta__grid {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+
+  .contact-cta__title {
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin: 1rem 0 1.5rem;
+    max-inline-size: 18ch;
+  }
+
+  .contact-cta__lines {
+    display: grid;
+    gap: 0;
+    margin-block-start: 2rem;
+  }
+  .contact-cta__line {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-block-start: 1px solid var(--hairline);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .contact-cta__line:last-child { border-block-end: 1px solid var(--hairline); }
+  .contact-cta__line:hover { color: var(--color-copper-ink); }
+  .contact-cta__line-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  .contact-cta__line-value {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+
+  .contact-cta__panel {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-radius: var(--radius-surface);
+    padding: 2rem 1.75rem 2.25rem;
+    display: grid;
+    gap: 0.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-cta__panel::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: 3px;
+    background: var(--color-copper);
+  }
+  @media (width >= 48rem) {
+    .contact-cta__panel { padding: 2.5rem 2.25rem; }
+  }
+  .contact-cta__panel-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    /* paper-72 auf ink liefert 7.6:1, copper waere bei 11px unter AA. */
+    color: color-mix(in srgb, var(--color-paper) 72%, transparent);
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .contact-cta__panel-eyebrow::before {
+    content: '';
+    inline-size: 1.75rem;
+    block-size: 1px;
+    background: var(--color-copper);
+  }
+  .contact-cta__panel-title {
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    margin: 0.25rem 0 0.75rem;
+    max-inline-size: 24ch;
+  }
+  .contact-cta__panel-body {
+    color: color-mix(in srgb, var(--color-paper) 76%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+  .contact-cta__panel-cta {
+    margin-block-start: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* paper auf ink = 15:1, Kupfer nur im Icon rechts. */
+    color: var(--color-paper);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    padding-block: 0.75rem;
+    border-block-end: 1px solid var(--hairline-invert);
+    transition: gap 0.2s ease, color 0.2s ease;
+  }
+  .contact-cta__panel-cta svg { color: var(--color-copper); transition: transform 0.2s ease; }
+  .contact-cta__panel-cta:hover { gap: 0.75rem; }
+  .contact-cta__panel-cta:hover svg { transform: translateX(3px); }
+  .contact-cta__panel-note {
+    margin: 1rem 0 0;
+    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    font-size: 0.8125rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+</style>

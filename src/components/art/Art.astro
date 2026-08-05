@@ -1,0 +1,281 @@
+---
+/**
+ * Zentrale Grafik-Komponente.
+ *
+ * Ersetzt vorlaeufig echte Fotos. Sechs Motive, jedes eigenstaendig und
+ * bewusst in den Markenfarben gehalten. Sobald Fotos in Figure.astro
+ * eingehaengt werden, kommt diese Komponente nur noch als Fallback zum
+ * Einsatz.
+ */
+import type { ArtKind } from '~/components/art/art-kind';
+export type { ArtKind };
+
+interface Props {
+  kind: ArtKind;
+  class?: string;
+  /** Rein dekorativ, kein Alt-Text noetig, aber a11y-Label optional. */
+  label?: string;
+}
+
+const { kind, class: className = '', label } = Astro.props;
+
+const gradientId = `g-${kind}-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div
+  class:list={['art', `art-${kind}`, className]}
+  role={label ? 'img' : 'presentation'}
+  aria-label={label}
+>
+  {kind === 'ember' && (
+    <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id={gradientId} cx="50%" cy="66%" r="52%">
+          <stop offset="0%" stop-color="#F0B36A" />
+          <stop offset="34%" stop-color="#C96B2C" />
+          <stop offset="70%" stop-color="#5B2A15" />
+          <stop offset="100%" stop-color="#1F1F1F" />
+        </radialGradient>
+        <linearGradient id={`${gradientId}-frame`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#2A2624" />
+          <stop offset="1" stop-color="#161513" />
+        </linearGradient>
+      </defs>
+      <rect width="800" height="1000" fill={`url(#${gradientId}-frame)`} />
+      {/* Feuerraumoeffnung, hoch und schmal wie bei einem Kachelofen. */}
+      <rect x="180" y="220" width="440" height="620" rx="6" fill="#0d0c0b" />
+      <rect x="180" y="220" width="440" height="620" rx="6" fill={`url(#${gradientId})`} />
+      {/* Glutschichten. Ein paar unregelmaessige Formen ohne Symmetrie. */}
+      <g opacity="0.9">
+        <ellipse cx="360" cy="720" rx="140" ry="46" fill="#ffbb6f" opacity="0.55" />
+        <ellipse cx="470" cy="700" rx="90" ry="30" fill="#ffdca6" opacity="0.35" />
+      </g>
+      {/* Rahmenkontur */}
+      <rect x="180" y="220" width="440" height="620" rx="6" fill="none" stroke="#3b3532" stroke-width="4" />
+      {/* Feiner Kupferakzent unten rechts, wie ein Griff. */}
+      <rect x="560" y="800" width="46" height="6" fill="#C96B2C" />
+    </svg>
+  )}
+
+  {kind === 'firebox' && (
+    <svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#EFEAE1" />
+          <stop offset="1" stop-color="#D8D2C6" />
+        </linearGradient>
+        <radialGradient id={`${gradientId}-fire`} cx="50%" cy="65%" r="55%">
+          <stop offset="0%" stop-color="#F1B060" />
+          <stop offset="42%" stop-color="#C96B2C" />
+          <stop offset="88%" stop-color="#2c1810" />
+        </radialGradient>
+      </defs>
+      <rect width="1000" height="800" fill={`url(#${gradientId})`} />
+      {/* Kaminkoerper */}
+      <rect x="220" y="140" width="560" height="520" rx="4" fill="#F8F6F2" stroke="#c9c3b6" stroke-width="1.5" />
+      <rect x="220" y="140" width="560" height="14" fill="#1F1F1F" opacity="0.14" />
+      {/* Sichtfenster */}
+      <rect x="290" y="240" width="420" height="320" rx="2" fill="#0a0906" />
+      <rect x="290" y="240" width="420" height="320" rx="2" fill={`url(#${gradientId}-fire)`} />
+      {/* Rauchrohr nach oben */}
+      <rect x="480" y="60" width="40" height="90" fill="#3a3532" />
+      {/* Bodenschiene */}
+      <rect x="180" y="660" width="640" height="6" fill="#1F1F1F" opacity="0.5" />
+      {/* Kupferakzent, Bedienhebel. */}
+      <rect x="700" y="420" width="30" height="6" fill="#C96B2C" />
+    </svg>
+  )}
+
+  {kind === 'stove' && (
+    <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#EBE5D8" />
+          <stop offset="1" stop-color="#D2CBBB" />
+        </linearGradient>
+        <radialGradient id={`${gradientId}-flame`} cx="50%" cy="55%" r="45%">
+          <stop offset="0" stop-color="#F5B968" />
+          <stop offset="55%" stop-color="#C96B2C" />
+          <stop offset="100%" stop-color="#241209" />
+        </radialGradient>
+      </defs>
+      <rect width="800" height="1000" fill={`url(#${gradientId})`} />
+      {/* Zylindrischer Ofenkorpus. */}
+      <rect x="280" y="240" width="240" height="560" rx="16" fill="#2a2724" />
+      {/* Sichtfenster mit Flamme. */}
+      <rect x="316" y="380" width="168" height="240" rx="6" fill="#0a0906" />
+      <rect x="316" y="380" width="168" height="240" rx="6" fill={`url(#${gradientId}-flame)`} />
+      {/* Kappe und Rauchrohr. */}
+      <rect x="384" y="120" width="32" height="120" fill="#2a2724" />
+      <rect x="272" y="238" width="256" height="10" fill="#1F1F1F" />
+      {/* Boden. */}
+      <ellipse cx="400" cy="820" rx="220" ry="14" fill="#1F1F1F" opacity="0.14" />
+      {/* Kupferring am oberen Rand des Sichtfensters. */}
+      <rect x="316" y="374" width="168" height="4" fill="#C96B2C" />
+    </svg>
+  )}
+
+  {kind === 'kachel' && (
+    <svg viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#F5F2EA" />
+          <stop offset="1" stop-color="#D8D1C1" />
+        </linearGradient>
+      </defs>
+      <rect width="1000" height="1250" fill={`url(#${gradientId})`} />
+      {/* Kachelraster. Fuge angedeutet. */}
+      {Array.from({ length: 6 }).map((_, row) =>
+        Array.from({ length: 5 }).map((_, col) => {
+          const x = col * 200 + 6;
+          const y = row * 200 + 6;
+          const seed = (row * 5 + col) % 4;
+          const shade = ['#F0EBDD', '#E8E1CF', '#F5F0E4', '#EDE7D6'][seed];
+          return (
+            <rect x={x} y={y} width={188} height={188} fill={shade} stroke="#c5bda9" stroke-width="1" />
+          );
+        })
+      )}
+      {/* Feiner Schattenschritt links, um Tiefe anzudeuten. */}
+      <rect x="0" y="0" width="80" height="1250" fill="#1F1F1F" opacity="0.05" />
+    </svg>
+  )}
+
+  {kind === 'stone' && (
+    <svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#8B857B" />
+          <stop offset="0.5" stop-color="#6E6963" />
+          <stop offset="1" stop-color="#4A4744" />
+        </linearGradient>
+      </defs>
+      <rect width="1000" height="800" fill={`url(#${gradientId})`} />
+      {/* Maserungslinien in unregelmaessigen Kurven. */}
+      <g fill="none" stroke="#c4beb6" stroke-width="1" opacity="0.4">
+        <path d="M0 180 C 220 120, 480 260, 720 200 S 1000 180, 1000 220" />
+        <path d="M0 320 C 260 260, 520 420, 800 340 S 1000 320, 1000 360" />
+        <path d="M0 500 C 300 460, 500 560, 780 520 S 1000 500, 1000 540" />
+        <path d="M0 660 C 240 620, 520 700, 780 640 S 1000 620, 1000 660" />
+      </g>
+      <g fill="none" stroke="#1F1F1F" stroke-width="0.8" opacity="0.3">
+        <path d="M0 240 C 200 200, 460 320, 720 260" />
+        <path d="M0 420 C 280 380, 560 500, 780 440" />
+        <path d="M0 580 C 240 540, 520 660, 780 600" />
+      </g>
+    </svg>
+  )}
+
+  {kind === 'grid' && (
+    <svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#F5F2EA" />
+          <stop offset="1" stop-color="#DED7C8" />
+        </linearGradient>
+      </defs>
+      <rect width="1000" height="800" fill={`url(#${gradientId})`} />
+      {/* Grossformatige Bodenplatten. Bewusst schmale Fuge. */}
+      {[0, 1, 2, 3].map((row) =>
+        [0, 1, 2, 3, 4].map((col) => (
+          <rect
+            x={col * 200 + 4}
+            y={row * 200 + 4}
+            width={192}
+            height={192}
+            fill="#EAE3D1"
+            stroke="#c9c2b1"
+            stroke-width="1"
+          />
+        ))
+      )}
+      {/* Kupfer-Diagonale, dezent. */}
+      <rect x="0" y="0" width="1000" height="4" fill="#C96B2C" opacity="0.6" />
+    </svg>
+  )}
+
+  {kind === 'coil' && (
+    <svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#EFE9DC" />
+          <stop offset="1" stop-color="#C6BEAB" />
+        </linearGradient>
+      </defs>
+      <rect width="1000" height="800" fill={`url(#${gradientId})`} />
+      {/* Serpentinen der Bodenheizung. */}
+      <g fill="none" stroke="#C96B2C" stroke-width="6" stroke-linecap="round">
+        {Array.from({ length: 10 }).map((_, i) => {
+          const y = 80 + i * 68;
+          const dir = i % 2 === 0;
+          return (
+            <path
+              d={
+                dir
+                  ? `M 60 ${y} H 940 A 34 34 0 0 1 940 ${y + 34} H 60`
+                  : `M 940 ${y} H 60 A 34 34 0 0 0 60 ${y + 34} H 940`
+              }
+            />
+          );
+        })}
+      </g>
+    </svg>
+  )}
+
+  {kind === 'portrait' && (
+    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#EBE4D3" />
+          <stop offset="1" stop-color="#B7AE97" />
+        </linearGradient>
+      </defs>
+      <rect width="600" height="800" fill={`url(#${gradientId})`} />
+      {/* Angedeutete Portraet-Silhouette. Reduziert und abstrakt. */}
+      <g fill="#1F1F1F" opacity="0.42">
+        <circle cx="300" cy="330" r="112" />
+        <path d="M120 780 C 120 590, 230 500, 300 500 C 370 500, 480 590, 480 780 Z" />
+      </g>
+    </svg>
+  )}
+
+  {kind === 'material' && (
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#F8F6F2" />
+          <stop offset="1" stop-color="#EAE3D1" />
+        </linearGradient>
+      </defs>
+      <rect width="1000" height="400" fill={`url(#${gradientId})`} />
+    </svg>
+  )}
+</div>
+
+<style>
+  .art {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: hidden;
+    background-color: var(--color-paper-lift);
+    isolation: isolate;
+  }
+
+  .art svg {
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+  }
+
+  /* Warmweisser Filmschleier ueber allem, verbindet die Grafiken mit der Palette. */
+  .art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+      radial-gradient(120% 80% at 0% 100%, rgba(31, 31, 31, 0.08), transparent 60%);
+    pointer-events: none;
+  }
+</style>
